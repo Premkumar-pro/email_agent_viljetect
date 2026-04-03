@@ -1,0 +1,213 @@
+:root {
+  --support-ink: #0f172a;
+  --support-ink-soft: #3b4b67;
+  --support-accent: #ff6b3d;
+  --support-accent-deep: #e3532a;
+  --support-surface: #ffffff;
+  --support-muted: #eef2f7;
+  --support-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+}
+
+.support-page {
+  min-height: 100vh;
+  padding: 32px;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255, 219, 206, 0.7), transparent 45%),
+    radial-gradient(circle at 80% 30%, rgba(186, 219, 255, 0.6), transparent 50%),
+    #f7f8fb;
+  color: var(--support-ink);
+}
+
+.support-hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+  padding: 32px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ffffff 0%, #f9fbff 100%);
+  box-shadow: var(--support-shadow);
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.support-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(15, 23, 42, 0.05);
+  border-radius: 24px;
+  pointer-events: none;
+}
+
+.support-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 1;
+}
+
+.support-eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--support-ink-soft);
+  font-weight: 600;
+}
+
+.support-title {
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.1;
+  font-weight: 700;
+  max-width: 520px;
+}
+
+.support-subtitle {
+  color: var(--support-ink-soft);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 520px;
+}
+
+.support-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.support-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.support-cta.primary {
+  background: var(--support-accent);
+  color: #ffffff;
+  box-shadow: 0 12px 24px rgba(255, 107, 61, 0.35);
+}
+
+.support-cta.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px rgba(255, 107, 61, 0.4);
+}
+
+.support-email {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.support-email-label {
+  font-size: 12px;
+  color: var(--support-ink-soft);
+}
+
+.support-email-value {
+  font-weight: 600;
+}
+
+.support-hero-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+}
+
+.support-orbit {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border: 2px dashed rgba(15, 23, 42, 0.12);
+  border-radius: 50%;
+  animation: spin 18s linear infinite;
+}
+
+.support-orbit-two {
+  width: 160px;
+  height: 160px;
+  border-style: solid;
+  border-color: rgba(255, 107, 61, 0.4);
+  animation-direction: reverse;
+}
+
+.support-card {
+  position: relative;
+  z-index: 1;
+  background: var(--support-surface);
+  padding: 20px 22px;
+  border-radius: 16px;
+  box-shadow: var(--support-shadow);
+  width: min(260px, 100%);
+}
+
+.support-card-title {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.support-card-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  color: var(--support-ink-soft);
+  font-size: 14px;
+}
+
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.support-panel {
+  background: var(--support-surface);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+}
+
+.support-panel h3 {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.support-panel p {
+  color: var(--support-ink-soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .support-page {
+    padding: 20px;
+  }
+
+  .support-hero {
+    padding: 24px;
+  }
+
+  .support-cta-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

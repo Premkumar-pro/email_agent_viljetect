@@ -1,0 +1,12 @@
+﻿fastapi
+uvicorn
+sqlalchemy
+python-jose
+passlib[bcrypt]
+bcrypt==4.1.2
+agent-framework
+azure-identity
+pandas
+openpyxl
+python-multipart
+python-dotenv

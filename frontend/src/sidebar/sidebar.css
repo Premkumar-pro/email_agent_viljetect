@@ -1,0 +1,318 @@
+/* Sidebar Styles from Tailwind Implementation */
+.sidebar {
+  width: 16rem; /* w-64 */
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  border-right: 1px solid #dbe0e6;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  transition: transform 0.3s ease;
+  transform: translateX(0);
+}
+
+/* Dark mode support */
+.dark .sidebar {
+  background-color: #1a242f;
+  border-right-color: #374151;
+}
+
+.sidebar .sidebar-content {
+  padding: 1.5rem; /* p-6 */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sidebar .sidebar-mobile-header {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.sidebar .sidebar-mobile-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111418;
+}
+
+.sidebar .sidebar-close {
+  background: none;
+  border: none;
+  color: #617589;
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.sidebar .sidebar-close:hover {
+  background: #f6f7f8;
+}
+
+/* Brand Logo Section */
+.sidebar .sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* gap-3 */
+  margin-bottom: 2.5rem; /* mb-10 */
+}
+
+.sidebar .logo-container {
+  width: 2.5rem; /* size-10 */
+  height: 2.5rem;
+  background-color: #137fec; /* bg-primary */
+  border-radius: 0.5rem; /* rounded-lg */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.sidebar .logo-image {
+  width: 1.6rem;
+  height: 1.6rem;
+  object-fit: contain;
+  display: block;
+}
+
+.sidebar .logo-icon {
+  font-size: 1.5rem; /* text-2xl */
+}
+
+.sidebar .brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .brand-title {
+  color: #111418;
+  font-size: 1.125rem; /* text-lg */
+  font-weight: 700; /* font-bold */
+  line-height: 1;
+}
+
+.dark .sidebar .brand-title {
+  color: white;
+}
+
+.sidebar .brand-subtitle {
+  color: #617589;
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 500; /* font-medium */
+}
+
+.dark .sidebar .brand-subtitle {
+  color: #9ca3af;
+}
+
+/* Navigation Menu */
+.sidebar .sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* gap-2 */
+  flex-grow: 1;
+}
+
+.sidebar .menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* gap-3 */
+  padding: 0.625rem 0.75rem; /* px-3 py-2.5 */
+  border-radius: 0.5rem; /* rounded-lg */
+  text-decoration: none;
+  color: #617589;
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 500; /* font-medium */
+  transition: background-color 0.2s, color 0.2s;
+  cursor: pointer;
+}
+
+.dark .sidebar .menu-item {
+  color: #d1d5db;
+}
+
+.sidebar .menu-item:hover {
+  background-color: #f6f7f8; /* hover:bg-background-light */
+}
+
+.dark .sidebar .menu-item:hover {
+  background-color: #1f2937; /* dark:hover:bg-gray-800 */
+}
+
+.sidebar .menu-item.active {
+  background-color: rgba(19, 127, 236, 0.1); /* bg-primary/10 */
+  color: #137fec; /* text-primary */
+  font-weight: 600; /* font-semibold */
+}
+
+.sidebar .menu-icon {
+  font-size: 1.5rem; /* text-[24px] */
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bottom Section */
+.sidebar .sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* gap-2 */
+  padding-top: 1rem; /* pt-4 */
+  border-top: 1px solid #dbe0e6;
+}
+
+.dark .sidebar .sidebar-footer {
+  border-top-color: #374151;
+}
+
+/* Support Link */
+.sidebar .support {
+  color: #617589;
+}
+
+.dark .sidebar .support {
+  color: #d1d5db;
+}
+
+.sidebar .support:hover {
+  background-color: #f6f7f8;
+}
+
+.dark .sidebar .support:hover {
+  background-color: #1f2937;
+}
+
+/* Logout Button */
+.sidebar .logout {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* gap-3 */
+  padding: 0.625rem 0.75rem; /* px-3 py-2.5 */
+  border-radius: 0.5rem; /* rounded-lg */
+  text-decoration: none;
+  color: #ef4444; /* text-red-500 */
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 500; /* font-medium */
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar .logout:hover:not(.logout-loading) {
+  background-color: rgba(239, 68, 68, 0.1); /* hover:bg-red-50 */
+}
+
+.dark .sidebar .logout:hover:not(.logout-loading) {
+  background-color: rgba(239, 68, 68, 0.2); /* dark:hover:bg-red-900/20 */
+}
+
+/* Logout Loading State */
+.sidebar .logout.logout-loading {
+  color: #9ca3af;
+  cursor: not-allowed;
+  background-color: #f6f7f8;
+}
+
+.dark .sidebar .logout.logout-loading {
+  color: #6b7280;
+  background-color: #1f2937;
+}
+
+.sidebar .logout-text {
+  transition: opacity 0.2s;
+}
+
+.sidebar .logout.logout-loading .logout-text {
+  opacity: 0.7;
+}
+
+/* Loading Spinner */
+.logout-spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(239, 68, 68, 0.3);
+  border-radius: 50%;
+  border-top-color: #ef4444;
+  animation: spin 1s linear infinite;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.dark .logout-spinner {
+  border: 2px solid rgba(239, 68, 68, 0.5);
+  border-top-color: #ef4444;
+}
+
+.logout.logout-loading .logout-spinner {
+  display: block;
+}
+
+.logout.logout-loading .material-symbols-outlined {
+  opacity: 0;
+}
+
+/* Loading Animation */
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.sidebar .logout-icon {
+  font-size: 1.5rem; /* text-[24px] */
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s;
+}
+
+/* Material Symbols Icons Support */
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  font-family: 'Material Symbols Outlined', sans-serif;
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 16rem;
+    transform: translateX(-100%);
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar .sidebar-mobile-header {
+    display: flex;
+  }
+}
+
+/* Accessibility */
+.sidebar .logout:focus-visible {
+  outline: 2px solid #137fec;
+  outline-offset: 2px;
+}

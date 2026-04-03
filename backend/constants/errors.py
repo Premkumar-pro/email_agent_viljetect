@@ -1,0 +1,12 @@
+ADMIN_ALREADY_EXISTS = "Admin already exists"
+INVALID_CREDENTIALS = "Invalid credentials"
+REFRESH_TOKEN_MISSING = "Refresh token missing"
+INVALID_TOKEN_TYPE = "Invalid token type"
+INVALID_REFRESH_TOKEN = "Invalid refresh token"
+REFRESH_TOKEN_EXPIRED = "Refresh token expired"
+ADMIN_NOT_FOUND = "Admin not found"
+INVALID_TOKEN = "Invalid token"
+
+ONLY_EXCEL_ALLOWED = "Only Excel files are allowed"
+INVALID_EXCEL_FILE = "Invalid Excel file"
+EMAIL_COLUMN_NOT_FOUND = "Email column not found (Email / Mail / User Email)"

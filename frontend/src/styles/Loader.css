@@ -1,0 +1,99 @@
+.page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+
+.page-loader.active {
+    opacity: 1;
+}
+
+.page-loader .bar {
+    position: absolute;
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.18);
+}
+
+.page-loader .bar.top {
+    height: 4px;
+    left: 0;
+    right: 0;
+    top: 0;
+    transform-origin: left;
+    transform: scaleX(0);
+}
+
+.page-loader .bar.bottom {
+    height: 4px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transform-origin: right;
+    transform: scaleX(0);
+}
+
+.page-loader .bar.left {
+    width: 4px;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    transform-origin: top;
+    transform: scaleY(0);
+    background: linear-gradient(180deg, #7c3aed, #2563eb);
+}
+
+.page-loader .bar.right {
+    width: 4px;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    transform-origin: bottom;
+    transform: scaleY(0);
+    background: linear-gradient(180deg, #2563eb, #7c3aed);
+}
+
+.page-loader.active .bar.top,
+.page-loader.active .bar.bottom {
+    animation: expandX 700ms cubic-bezier(.2, .9, .2, 1) forwards;
+}
+
+.page-loader.active .bar.left,
+.page-loader.active .bar.right {
+    animation: expandY 700ms cubic-bezier(.2, .9, .2, 1) forwards;
+}
+
+@keyframes expandX {
+    0% {
+        transform: scaleX(0);
+    }
+
+    50% {
+        transform: scaleX(1);
+    }
+
+    100% {
+        transform: scaleX(1);
+        opacity: 0.95;
+    }
+}
+
+@keyframes expandY {
+    0% {
+        transform: scaleY(0);
+    }
+
+    50% {
+        transform: scaleY(1);
+    }
+
+    100% {
+        transform: scaleY(1);
+        opacity: 0.95;
+    }
+}
